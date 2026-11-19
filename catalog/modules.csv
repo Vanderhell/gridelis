@@ -1,0 +1,22 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+64,snap_to_grid_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0064_snap_to_grid_i32,1,1,1,true,medium,source domain spatial
+501,grid_index_2d_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0501_grid_index_2d_u32,1,1,0,true,medium,source domain spatial
+502,grid_coords_2d_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0502_grid_coords_2d_u32,1,1,0,true,medium,source domain spatial
+503,grid_neighbor4_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0503_grid_neighbor4_u32,1,1,0,true,medium,source domain spatial
+504,grid_neighbor8_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0504_grid_neighbor8_u32,1,1,0,true,medium,source domain spatial
+505,grid_manhattan_distance_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0505_grid_manhattan_distance_u32,1,1,0,true,medium,source domain spatial
+506,grid_chebyshev_distance_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0506_grid_chebyshev_distance_u32,1,1,0,true,medium,source domain spatial
+507,grid_octile_distance_q,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0507_grid_octile_distance_q,1,1,1,true,medium,source domain spatial
+509,grid_spiral_index_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0509_grid_spiral_index_u32,1,1,1,true,medium,source domain spatial
+510,grid_spiral_coords_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0510_grid_spiral_coords_i32,1,1,1,true,medium,source domain spatial
+515,hilbert2_index_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0515_hilbert2_index_u32,1,1,1,true,medium,source domain spatial
+516,hilbert2_coords_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0516_hilbert2_coords_u32,1,1,1,true,medium,source domain spatial
+519,grid_clamp_coords_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0519_grid_clamp_coords_i32,0,0,1,false,medium,source domain spatial
+520,grid_wrap_coords_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/0520_grid_wrap_coords_i32,1,1,1,true,medium,source domain spatial
+1887,tile_neighbor6_3d_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/1887_tile_neighbor6_3d_u32,1,1,1,true,medium,source domain spatial
+1895,quadtree_path_encode_u32,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/1895_quadtree_path_encode_u32,1,1,1,true,medium,fixed-point cross-domain name rule; inspect contract
+1896,quadtree_path_decode_u32,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/1896_quadtree_path_decode_u32,1,1,1,true,medium,fixed-point cross-domain name rule; inspect contract
+1897,octree_path_encode_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/1897_octree_path_encode_u32,1,1,1,true,medium,source domain spatial
+1898,octree_path_decode_u32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/1898_octree_path_decode_u32,1,1,1,true,medium,source domain spatial
+3651,layout_grid_cell_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/3651_layout_grid_cell_i32,1,1,0,false,medium,source domain spatial
+3653,layout_grid_span_i32,spatial,indexing_and_grids,products/families/spatial/indexing_and_grids/3653_layout_grid_span_i32,1,1,0,false,medium,source domain spatial
