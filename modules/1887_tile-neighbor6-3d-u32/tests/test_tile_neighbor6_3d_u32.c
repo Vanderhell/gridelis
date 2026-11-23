@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/tile_neighbor6_3d_u32.h"
 
 #include <assert.h>

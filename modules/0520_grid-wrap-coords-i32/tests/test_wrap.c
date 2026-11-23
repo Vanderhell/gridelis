@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_grid_wrap_coords_i32.h"
 #include <limits.h>
 #include <stdint.h>

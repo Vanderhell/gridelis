@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "octree_path_encode_u32.h"
 #include <assert.h>
 #include <stdint.h>

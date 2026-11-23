@@ -1,5 +1,6 @@
 #include "quadtree_path_encode_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 static uint32_t next_random(uint32_t *s)

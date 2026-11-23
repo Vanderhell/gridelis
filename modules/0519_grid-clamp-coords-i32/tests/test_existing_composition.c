@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/control_output_clamp_i32.h"
 #include <limits.h>
 #include <stdint.h>

@@ -1,6 +1,7 @@
 #include "../include/pc_hilbert2_index_u32.h"
 
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 static void rotate(uint32_t side, uint32_t *x, uint32_t *y,
