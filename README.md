@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Gridelis — Grids, voxels, coordinate transforms and spatial indexing"></p>
+<p align="center"><img src="assets/banner.svg" alt="Gridelis"></p>
 
 # Gridelis
 
-**Grids, voxels, coordinate transforms and spatial indexing.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
