@@ -12,7 +12,7 @@ Current local validation on MSVC 19.42.34444.0, Windows x64, strict warnings:
 - Release: **25/25 CTest entries PASS**; checks in the new test use explicit `CHECK`, not `assert`.
 - Installed CMake package consumer: **PASS**, using `find_package(Gridelis CONFIG REQUIRED)` and `Gridelis::Gridelis`.
 - GCC/Clang and sanitizers on the post-change source: **NOT RUN** in this local validation pass.
-- GitHub Actions for the current changes: **NOT RUN**; trigger and verify after push.
+- GitHub Actions run [45691185049](https://github.com/Vanderhell/gridelis/actions/runs/45691185049) on `15be22639f85d51e1d89b52db07bc5a7c0ab8004`: **BLOCKED BEFORE JOB START**. GitHub annotations cite failed recent account payments or a spending limit; no CI test steps executed.
 - ESP32-S3 per-API validation and current cycles/footprint: **HW NOT VERIFIED / NOT MEASURED**.
 
 Older recorded compiler and hardware results in repository history refer to earlier source revisions. The historical 2026-11-19 project test marker `GRIDELIS_ALL12_PASS` was a suite-level test-program marker, not complete per-API hardware coverage.
