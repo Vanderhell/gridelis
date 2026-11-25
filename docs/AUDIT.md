@@ -1,17 +1,9 @@
-# Gridelis Audit register
+# Gridelis Audit and Validation
 
-## Scope and current evidence
+Implemented public API count: **20**. Direct enabled call-site coverage: **20/20**.
 
-- Project scope: Grids, voxels, coordinate transforms and spatial indexing.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 20.
-- Candidate package assignments: 21; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 12.
-- Direct-call scan: 12 root-test source, 12 preserved module-test source, 6 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+The current MSVC 19.42.34444.0 Windows x64 runs with strict warnings passed **25/25 CTest entries in Debug** and **25/25 in Release**. This includes original root tests, enabled preserved module tests, and the added direct-coverage test. An installed-package CMake consumer using `find_package(Gridelis CONFIG REQUIRED)` and `Gridelis::Gridelis` also built and ran successfully.
 
-## Remaining audit work
+The available record does not establish current GCC/Clang/sanitizer or remote Actions results for these latest changes. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**; per-API cycles and isolated flash, static RAM, and stack are **NOT MEASURED**. Historical suite-level hardware evidence is explicitly separated in `PERFORMANCE.md`.
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 6 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+API contracts, oracle independence and full functional ownership review remain in progress. See `TESTING.md` and `API_REFERENCE.md` for per-function evidence.

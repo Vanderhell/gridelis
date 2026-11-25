@@ -1,14 +1,7 @@
 # Gridelis Family Guide
 
-Project focus: Grids, voxels, coordinate transforms and spatial indexing.
+Gridelis contains implemented operations for grid and voxel coordinates, neighborhood lookup, regular spatial layouts, space-filling curve indexing, and checked grid mapping.
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+The current implementation has 20 public callable functions. Candidate package counts are source catalog metadata and are not API counts. Related labels or names do not prove mathematical equivalence. Each operation's declaration and located direct test are indexed in `API_REFERENCE.md`; contracts absent from headers remain audit items rather than assumed guarantees.
 
-## Catalog families
-
-- `indexing_and_grids`: 19 candidate package(s).
-- `q_format_and_numeric`: 2 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+See `AUDIT.md`, `TESTING.md`, and `PERFORMANCE.md` for verified results and outstanding evidence.

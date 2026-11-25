@@ -15,12 +15,14 @@ The library provides independent C functions for the operations represented by i
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DGRIDELIS_BUILD_TESTS=ON -DGRIDELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
 For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+
+To consume the installed CMake package, use `find_package(Gridelis CONFIG REQUIRED)` and link `Gridelis::Gridelis`.
 
 ## Validation status
 

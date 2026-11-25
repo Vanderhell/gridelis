@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(GridelisPackageConsumer LANGUAGES C)
+find_package(Gridelis CONFIG REQUIRED)
+add_executable(gridelis_package_consumer main.c)
+target_link_libraries(gridelis_package_consumer PRIVATE Gridelis::Gridelis)
+target_compile_features(gridelis_package_consumer PRIVATE c_std_99)

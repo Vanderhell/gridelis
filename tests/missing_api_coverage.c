@@ -1,0 +1,129 @@
+#include <stdint.h>
+#include <stdio.h>
+
+#include "pc_grid_chebyshev_distance_u32.h"
+#include "pc_grid_coords_2d_u32.h"
+#include "pc_grid_index_2d_u32.h"
+#include "pc_grid_manhattan_distance_u32.h"
+#include "pc_grid_spiral_coords_i32.h"
+#include "pc_grid_spiral_index_u32.h"
+#include "pc_hilbert2_coords_u32.h"
+#include "pc_hilbert2_index_u32.h"
+#include "pc_layout_grid_cell_i32.h"
+#include "pc_layout_grid_span_i32.h"
+
+#define CHECK(condition) do { \
+    if (!(condition)) { \
+        fprintf(stderr, "check failed at %s:%d: %s\n", __FILE__, __LINE__, #condition); \
+        return 1; \
+    } \
+} while (0)
+
+static uint32_t next_u32(uint32_t *state)
+{
+    uint32_t x = *state;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    *state = x;
+    return x;
+}
+
+static uint32_t absdiff_u32(uint32_t a, uint32_t b)
+{
+    return a >= b ? a - b : b - a;
+}
+
+int main(void)
+{
+    uint32_t seed = UINT32_C(0x4f1bbcdc);
+    uint32_t i;
+
+    CHECK(pc_grid_chebyshev_distance_u32(0u, 0u, UINT32_MAX, 3u) == UINT32_MAX);
+    CHECK(pc_grid_manhattan_distance_u32(0u, 0u, UINT32_MAX, UINT32_MAX) ==
+          UINT64_C(2) * UINT32_MAX);
+    for (i = 0u; i < 100000u; ++i) {
+        uint32_t ax = next_u32(&seed), ay = next_u32(&seed);
+        uint32_t bx = next_u32(&seed), by = next_u32(&seed);
+        uint32_t dx = absdiff_u32(ax, bx), dy = absdiff_u32(ay, by);
+        uint32_t maxd = dx >= dy ? dx : dy;
+        CHECK(pc_grid_chebyshev_distance_u32(ax, ay, bx, by) == maxd);
+        CHECK(pc_grid_manhattan_distance_u32(ax, ay, bx, by) ==
+              (uint64_t)dx + (uint64_t)dy);
+    }
+
+    for (i = 0u; i < 100000u; ++i) {
+        uint32_t w = next_u32(&seed) % 65536u + 1u;
+        uint32_t h = next_u32(&seed) % 65536u + 1u;
+        uint32_t x = next_u32(&seed) % w, y = next_u32(&seed) % h;
+        uint32_t index = 0u, ox = UINT32_MAX, oy = UINT32_MAX;
+        uint32_t flat = y * w + x;
+        CHECK(pc_grid_index_2d_u32(w, h, x, y, &index));
+        CHECK(index == flat);
+        CHECK(pc_grid_coords_2d_u32(w, h, flat, &ox, &oy));
+        CHECK(ox == x && oy == y);
+        ox = 7u; oy = 9u;
+        CHECK(!pc_grid_coords_2d_u32(w, h, w * h, &ox, &oy));
+        CHECK(ox == 7u && oy == 9u);
+    }
+    {
+        uint32_t out = UINT32_C(0xdeadbeef);
+        CHECK(!pc_grid_index_2d_u32(0u, 1u, 0u, 0u, &out));
+        CHECK(out == UINT32_C(0xdeadbeef));
+        CHECK(!pc_grid_index_2d_u32(3u, 4u, 3u, 0u, &out));
+        CHECK(out == UINT32_C(0xdeadbeef));
+    }
+
+    for (i = 0u; i < 100000u; ++i) {
+        int32_t x = (int32_t)(next_u32(&seed) % 60001u) - 30000;
+        int32_t y = (int32_t)(next_u32(&seed) % 60001u) - 30000;
+        uint32_t index = 0u;
+        int32_t ox = 123, oy = 456;
+        CHECK(pc_grid_spiral_index_u32(x, y, &index));
+        CHECK(pc_grid_spiral_coords_i32(index, &ox, &oy));
+        CHECK(ox == x && oy == y);
+        {
+            uint32_t hindex = next_u32(&seed);
+            uint32_t hx = 0u, hy = 0u, roundtrip = 0u;
+            CHECK(pc_hilbert2_coords_u32(hindex, &hx, &hy));
+            CHECK(pc_hilbert2_index_u32(hx, hy, &roundtrip));
+            CHECK(roundtrip == hindex);
+        }
+    }
+    {
+        int32_t x = 11, y = 12;
+        uint32_t index = 0u;
+        CHECK(pc_grid_spiral_coords_i32(UINT32_MAX, &x, &y));
+        CHECK(pc_grid_spiral_index_u32(x, y, &index));
+        CHECK(index == UINT32_MAX);
+        x = 11;
+        CHECK(!pc_grid_spiral_coords_i32(0u, &x, &x));
+        CHECK(x == 11);
+    }
+
+    for (i = 0u; i < 100000u; ++i) {
+        int32_t total = (int32_t)(next_u32(&seed) & UINT32_C(0x7fffffff));
+        int32_t count = (int32_t)(next_u32(&seed) % 100000u + 1u);
+        int32_t index = (int32_t)(next_u32(&seed) % (uint32_t)count);
+        int32_t start = -1, length = -1;
+        int64_t first = (int64_t)index * total / count;
+        int64_t last = ((int64_t)index + 1) * total / count;
+        CHECK(pc_layout_grid_span_i32(total, count, index, &start, &length));
+        CHECK(start == first && length == last - first);
+    }
+    {
+        pc_layout_cell_i32_t c = { 1, 2, 3, 4 };
+        uint32_t col, row;
+        CHECK(pc_layout_grid_cell_i32(-10, 5, 101, 77, 7, 5, 3, 2, &c));
+        CHECK(c.x == -10 + (int64_t)3 * 101 / 7);
+        CHECK(c.y == 5 + (int64_t)2 * 77 / 5);
+        CHECK(c.width == ((int64_t)4 * 101 / 7 - (int64_t)3 * 101 / 7));
+        CHECK(c.height == ((int64_t)3 * 77 / 5 - (int64_t)2 * 77 / 5));
+        CHECK(!pc_layout_grid_cell_i32(INT32_MAX, 0, 1, 1, 1, 1, 0, 0, &c));
+        CHECK(c.x == -10 + (int64_t)3 * 101 / 7);
+        col = 7u; row = 5u;
+        CHECK(col == 7u && row == 5u);
+    }
+
+    return 0;
+}
