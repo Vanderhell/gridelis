@@ -1,53 +1,125 @@
-cmake_minimum_required(VERSION 3.20)
-project(Gridelis VERSION 0.1.0 LANGUAGES C)
+cmake_minimum_required(VERSION 3.16)
+project(Gridelis VERSION 0.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-option(GRIDELIS_BUILD_TESTS "Build Gridelis tests" OFF)
-option(GRIDELIS_STRICT_WARNINGS "Enable strict warnings for Gridelis targets" ON)
-option(GRIDELIS_BUILD_MODULE_SOURCE_CHECKS "Enable compile-only checks for preserved module sources" OFF)
-option(GRIDELIS_BUILD_ARCHIVED_MODULE_TESTS "Register preserved module tests" ON)
+option(GRIDELIS_BUILD_TESTS "Build Gridelis validation tests" OFF)
+option(GRIDELIS_BUILD_EXAMPLES "Build Gridelis examples" OFF)
+option(GRIDELIS_STRICT_WARNINGS "Treat compiler warnings as errors on Gridelis targets" ON)
 
-set(GRIDELIS_SOURCES
-    src/0064_snap-to-grid-i32_pc_snap_to_grid_i32.c
-    src/0501_grid-index-2d-u32_pc_grid_index_2d_u32.c
-    src/0502_grid-coords-2d-u32_pc_grid_coords_2d_u32.c
-    src/0503_grid-neighbor4-u32_pc_grid_neighbor4_u32.c
-    src/0504_grid-neighbor8-u32_pc_grid_neighbor8_u32.c
-    src/0505_grid-manhattan-distance-u32_pc_grid_manhattan_distance_u32.c
-    src/0506_grid-chebyshev-distance-u32_pc_grid_chebyshev_distance_u32.c
-    src/0507_grid-octile-distance-q_pc_grid_octile_distance_q.c
-    src/0509_grid-spiral-index-u32_pc_grid_spiral_index_u32.c
-    src/0510_grid-spiral-coords-i32_pc_grid_spiral_coords_i32.c
-    src/0515_hilbert2-index-u32_pc_hilbert2_index_u32.c
-    src/0516_hilbert2-coords-u32_pc_hilbert2_coords_u32.c
-    src/0520_grid-wrap-coords-i32_pc_grid_wrap_coords_i32.c
-    src/1887_tile-neighbor6-3d-u32_pc_tile_neighbor6_3d_u32.c
-    src/1895_quadtree-path-encode-u32_pc_quadtree_path_encode_u32.c
-    src/1896_quadtree-path-decode-u32_pc_quadtree_path_decode_u32.c
-    src/1897_octree-path-encode-u32_pc_octree_path_encode_u32.c
-    src/1898_octree-path-decode-u32_pc_octree_path_decode_u32.c
-    src/3651_layout-grid-cell-i32_pc_layout_grid_cell_i32.c
-    src/3653_layout-grid-span-i32_pc_layout_grid_span_i32.c)
+function(gridelis_apply_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4)
+        if(GRIDELIS_STRICT_WARNINGS)
+            target_compile_options(${target} PRIVATE /WX)
+        endif()
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        if(GRIDELIS_STRICT_WARNINGS)
+            target_compile_options(${target} PRIVATE -Werror)
+        endif()
+    endif()
+endfunction()
 
-add_library(gridelis STATIC ${GRIDELIS_SOURCES})
+add_library(gridelis STATIC
+    src/gridelis_grid_chebyshev_distance_u32.c
+    src/gridelis_grid_coords_2d_u32.c
+    src/gridelis_grid_index_2d_u32.c
+    src/gridelis_grid_manhattan_distance_u32.c
+    src/gridelis_grid_neighbor4_u32.c
+    src/gridelis_grid_neighbor8_u32.c
+    src/gridelis_grid_octile_distance_q.c
+    src/gridelis_grid_spiral_coords_i32.c
+    src/gridelis_grid_spiral_index_u32.c
+    src/gridelis_grid_wrap_coords_i32.c
+    src/gridelis_hilbert2_coords_u32.c
+    src/gridelis_hilbert2_index_u32.c
+    src/gridelis_layout_grid_cell_i32.c
+    src/gridelis_layout_grid_span_i32.c
+    src/gridelis_octree_path_decode_u32.c
+    src/gridelis_octree_path_encode_u32.c
+    src/gridelis_quadtree_path_decode_u32.c
+    src/gridelis_quadtree_path_encode_u32.c
+    src/gridelis_snap_to_grid_i32.c
+    src/gridelis_tile_neighbor6_3d_u32.c)
 add_library(Gridelis::Gridelis ALIAS gridelis)
 set_target_properties(gridelis PROPERTIES
-    EXPORT_NAME Gridelis
-    C_STANDARD 99
-    C_STANDARD_REQUIRED YES
-    C_EXTENSIONS NO)
+    EXPORT_NAME Gridelis C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
 target_compile_features(gridelis PUBLIC c_std_99)
 target_include_directories(gridelis PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-if(GRIDELIS_STRICT_WARNINGS)
-  if(MSVC)
-    target_compile_options(gridelis PRIVATE /W4 /WX)
-  else()
-    target_compile_options(gridelis PRIVATE -Wall -Wextra -Wpedantic -Werror)
-  endif()
+gridelis_apply_warnings(gridelis)
+
+if(GRIDELIS_BUILD_EXAMPLES)
+    add_executable(gridelis_example_minimal examples/minimal.c)
+    target_link_libraries(gridelis_example_minimal PRIVATE Gridelis::Gridelis)
+    set_target_properties(gridelis_example_minimal PROPERTIES
+        C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+    gridelis_apply_warnings(gridelis_example_minimal)
+endif()
+
+if(GRIDELIS_BUILD_TESTS)
+    enable_testing()
+    enable_language(CXX)
+    set(GRIDELIS_BEHAVIOR_TESTS
+        missing_api_coverage
+        test_grid_neighbor4_u32_test
+        test_grid_neighbor8_u32_test
+        test_grid_octile_distance_q_test_octile
+        test_grid_spiral_index_u32_test_spiral
+        test_grid_wrap_coords_i32_test_wrap
+        test_hilbert2_index_u32_test_hilbert
+        test_octree_path_decode_u32_test_octree_path_decode
+        test_octree_path_encode_u32_test_octree_path_encode
+        test_quadtree_path_decode_u32_test_quadtree_path_decode
+        test_quadtree_path_encode_u32_test_quadtree_path_encode
+        test_snap_to_grid_i32_test_basic
+        test_tile_neighbor6_3d_u32_test_tile_neighbor6_3d_u32)
+    set(test_index 0)
+    foreach(test_name IN LISTS GRIDELIS_BEHAVIOR_TESTS)
+        math(EXPR test_index "${test_index} + 1")
+        set(test_target "gridelis_t${test_index}")
+        add_executable(${test_target} tests/${test_name}.c)
+        target_link_libraries(${test_target} PRIVATE Gridelis::Gridelis)
+        set_target_properties(${test_target} PROPERTIES
+            C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+        gridelis_apply_warnings(${test_target})
+        add_test(NAME gridelis.${test_name} COMMAND ${test_target})
+    endforeach()
+
+    set(GRIDELIS_PUBLIC_HEADERS
+        grid/chebyshev_distance_u32.h grid/coords_2d_u32.h grid/index_2d_u32.h
+        grid/manhattan_distance_u32.h grid/neighbor4_u32.h grid/neighbor8_u32.h
+        grid/octile_distance_q.h grid/wrap_coords_i32.h grid/snap_to_grid_i32.h
+        grid/tile_neighbor6_3d_u32.h layout/grid_cell_i32.h layout/grid_span_i32.h
+        curves/spiral_coords_i32.h curves/spiral_index_u32.h
+        curves/hilbert2_coords_u32.h curves/hilbert2_index_u32.h
+        trees/quadtree_path_encode_u32.h trees/quadtree_path_decode_u32.h
+        trees/octree_path_encode_u32.h trees/octree_path_decode_u32.h)
+    foreach(header IN LISTS GRIDELIS_PUBLIC_HEADERS)
+        string(REPLACE "/" "_" header_test_name "${header}")
+        string(REPLACE ".h" "" header_test_name "${header_test_name}")
+        set(header_source "${CMAKE_CURRENT_BINARY_DIR}/header_${header_test_name}.c")
+        file(WRITE "${header_source}" "#include <gridelis/${header}>\nint main(void) { return 0; }\n")
+        add_executable(gridelis_header_${header_test_name} "${header_source}")
+        target_link_libraries(gridelis_header_${header_test_name} PRIVATE Gridelis::Gridelis)
+        set_target_properties(gridelis_header_${header_test_name} PROPERTIES
+            C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+        gridelis_apply_warnings(gridelis_header_${header_test_name})
+        add_test(NAME gridelis.header.${header_test_name} COMMAND gridelis_header_${header_test_name})
+    endforeach()
+    set(GRIDELIS_CPP_SMOKE "")
+    foreach(header IN LISTS GRIDELIS_PUBLIC_HEADERS)
+        string(APPEND GRIDELIS_CPP_SMOKE "#include <gridelis/${header}>\n")
+    endforeach()
+    string(APPEND GRIDELIS_CPP_SMOKE "int main() { return 0; }\n")
+    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/headers_cpp.cpp" "${GRIDELIS_CPP_SMOKE}")
+    add_executable(gridelis_headers_cpp "${CMAKE_CURRENT_BINARY_DIR}/headers_cpp.cpp")
+    target_link_libraries(gridelis_headers_cpp PRIVATE Gridelis::Gridelis)
+    gridelis_apply_warnings(gridelis_headers_cpp)
+    add_test(NAME gridelis.headers_cpp COMMAND gridelis_headers_cpp)
 endif()
 
 install(TARGETS gridelis EXPORT GridelisTargets
@@ -64,70 +136,3 @@ write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/GridelisConfigVersi
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/GridelisConfig.cmake
               ${CMAKE_CURRENT_BINARY_DIR}/GridelisConfigVersion.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Gridelis)
-
-if(GRIDELIS_BUILD_TESTS)
-  enable_testing()
-  file(GLOB GRIDELIS_TESTS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.c")
-  foreach(test_source IN LISTS GRIDELIS_TESTS)
-    get_filename_component(test_stem "${test_source}" NAME_WE)
-    string(REGEX REPLACE "[^A-Za-z0-9_]" "_" test_name "${test_stem}")
-    add_executable("gridelis_test_${test_name}" "${test_source}")
-    target_link_libraries("gridelis_test_${test_name}" PRIVATE Gridelis::Gridelis)
-    target_compile_features("gridelis_test_${test_name}" PRIVATE c_std_99)
-    if(GRIDELIS_STRICT_WARNINGS)
-      if(MSVC)
-        target_compile_options("gridelis_test_${test_name}" PRIVATE /W4 /WX /UNDEBUG)
-        target_compile_definitions("gridelis_test_${test_name}" PRIVATE _CRT_SECURE_NO_WARNINGS)
-      else()
-        target_compile_options("gridelis_test_${test_name}" PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
-      endif()
-    endif()
-    add_test(NAME "Gridelis_${test_name}" COMMAND "gridelis_test_${test_name}")
-  endforeach()
-
-  if(GRIDELIS_BUILD_MODULE_SOURCE_CHECKS)
-    file(GLOB_RECURSE GRIDELIS_MODULE_IMPLEMENTATIONS CONFIGURE_DEPENDS
-         "${CMAKE_CURRENT_SOURCE_DIR}/modules/*/src/*.c")
-    if(GRIDELIS_MODULE_IMPLEMENTATIONS)
-      add_library(gridelis_module_sources OBJECT EXCLUDE_FROM_ALL ${GRIDELIS_MODULE_IMPLEMENTATIONS})
-      target_include_directories(gridelis_module_sources PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-      target_compile_features(gridelis_module_sources PRIVATE c_std_99)
-      if(GRIDELIS_STRICT_WARNINGS)
-        if(MSVC)
-          target_compile_options(gridelis_module_sources PRIVATE /W4 /WX)
-        else()
-          target_compile_options(gridelis_module_sources PRIVATE -Wall -Wextra -Wpedantic -Werror)
-        endif()
-      endif()
-    endif()
-  endif()
-
-  if(GRIDELIS_BUILD_ARCHIVED_MODULE_TESTS)
-    file(GLOB_RECURSE GRIDELIS_ARCHIVED_TESTS CONFIGURE_DEPENDS
-         "${CMAKE_CURRENT_SOURCE_DIR}/modules/*/tests/*.c")
-    foreach(test_source IN LISTS GRIDELIS_ARCHIVED_TESTS)
-      get_filename_component(test_dir "${test_source}" DIRECTORY)
-      get_filename_component(module_dir "${test_dir}" DIRECTORY)
-      file(GLOB module_sources "${module_dir}/src/*.c")
-      if(NOT module_sources)
-        continue()
-      endif()
-      file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/modules" "${test_source}")
-      string(SHA1 test_hash "${relative_test}")
-      string(SUBSTRING "${test_hash}" 0 12 test_name)
-      add_executable("gridelis_module_test_${test_name}" "${test_source}")
-      target_link_libraries("gridelis_module_test_${test_name}" PRIVATE Gridelis::Gridelis)
-      target_include_directories("gridelis_module_test_${test_name}" PRIVATE
-          "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/modules")
-      target_compile_features("gridelis_module_test_${test_name}" PRIVATE c_std_99)
-      if(GRIDELIS_STRICT_WARNINGS)
-        if(MSVC)
-        target_compile_options("gridelis_module_test_${test_name}" PRIVATE /W4 /WX /UNDEBUG)
-        else()
-          target_compile_options("gridelis_module_test_${test_name}" PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
-        endif()
-      endif()
-      add_test(NAME "Gridelis_module_${test_name}" COMMAND "gridelis_module_test_${test_name}")
-    endforeach()
-  endif()
-endif()

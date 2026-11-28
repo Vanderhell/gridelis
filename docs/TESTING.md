@@ -1,29 +1,36 @@
-# Gridelis Testing
+# Testing and validation
 
-## Current local evidence
+## Direct API coverage
 
-The implemented API inventory contains 20 callable functions. A direct-call scan of enabled root CTest sources finds calls to all **20/20**. The eight APIs previously lacking direct calls now have explicit cases in `tests/missing_api_coverage.c`.
+All **20/20** callable APIs are directly invoked by enabled behavior tests. Thirteen behavior programs are registered: the aggregate API/property suite, plus focused tests for neighbors, octile distance, spiral mapping, wrapping, Hilbert mapping, tree paths, snapping, and 3D voxel neighbors. The deterministic suite includes 100,000 seeded cases for applicable distance, coordinate round-trip, curve, and layout properties. The eight assertion-based tests undefine `NDEBUG` before including `<assert.h>`, so Release builds execute their checks.
 
-That test uses a fixed xorshift seed and 100,000 checks per applicable family: Chebyshev and Manhattan distances against independent absolute-difference formulas; 2D index/coordinate inversion; spiral index/coordinate round trips; Hilbert index/coordinate round trips; and grid span partition boundaries. It also checks invalid 2D index inputs and preservation of outputs, the spiral maximum index, aliased spiral outputs, and layout cell overflow/output preservation. This is not an exhaustive proof of every contract.
+CTest also compiles each public header independently as strict C99 and includes all headers in a C++ translation unit that links the C library. Total enabled CTest count: **34**.
 
-Current local validation on MSVC 19.42.34444.0, Windows x64, strict warnings:
+## Local host matrix
 
-- Debug: **25/25 CTest entries PASS**.
-- Release: **25/25 CTest entries PASS**; checks in the new test use explicit `CHECK`, not `assert`.
-- Installed CMake package consumer: **PASS**, using `find_package(Gridelis CONFIG REQUIRED)` and `Gridelis::Gridelis`.
-- GCC/Clang and sanitizers on the post-change source: **NOT RUN** in this local validation pass.
-- GitHub Actions run [45691185049](https://github.com/Vanderhell/gridelis/actions/runs/45691185049) on `15be22639f85d51e1d89b52db07bc5a7c0ab8004`: **BLOCKED BEFORE JOB START**. GitHub annotations cite failed recent account payments or a spending limit; no CI test steps executed.
-- ESP32-S3 per-API validation and current cycles/footprint: **HW NOT VERIFIED / NOT MEASURED**.
+Strict warnings were enabled (`-Wall -Wextra -Wpedantic -Werror`; MSVC/ClangCL `/W4 /WX`).
 
-Older recorded compiler and hardware results in repository history refer to earlier source revisions. The historical 2026-11-19 project test marker `GRIDELIS_ALL12_PASS` was a suite-level test-program marker, not complete per-API hardware coverage.
+| Toolchain | Configuration | Result |
+|---|---|---|
+| GCC 16.1.0, WinLibs UCRT | Debug / Release | PASS, 34/34 each |
+| GCC 13.3.0, Ubuntu 24.04 / WSL | Debug / Release | PASS, 34/34 each |
+| Clang 18.1.3, Ubuntu 24.04 / WSL | Debug / Release | PASS, 34/34 each |
+| ClangCL 19.1.5, Visual Studio 2022 | Debug / Release | PASS, 34/34 each |
+| MSVC 19.42.34444.0 | Debug / Release | PASS, 34/34 each |
+| GCC 13.3.0 AddressSanitizer, Ubuntu 24.04 / WSL | Debug | PASS, 34/34 |
+| GCC 13.3.0 UndefinedBehaviorSanitizer, Ubuntu 24.04 / WSL | Debug | PASS, 34/34 |
+| Current GitHub Actions | - | NOT RUN for the pending namespace migration commit |
+
+The optional minimal C99 example built with GCC, MSVC, and ClangCL. Installed `find_package(Gridelis CONFIG REQUIRED)` consumption passed with GCC; `add_subdirectory()` and direct strict-C99 source integration also passed with GCC. The consuming CMake target registered no tests by default.
 
 ## Reproduce
 
 ```sh
-cmake -S . -B build -DGRIDELIS_BUILD_TESTS=ON -DGRIDELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DGRIDELIS_BUILD_TESTS=ON -DGRIDELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
+cmake -S . -B build -DGRIDELIS_BUILD_TESTS=ON -DGRIDELIS_BUILD_EXAMPLES=ON -DGRIDELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
 ```
+
+## Embedded validation
+
+Current revision: **HW NOT VERIFIED**. Historical ESP32-S3 suite evidence is distinguished in [Performance](PERFORMANCE.md); it does not establish current revision or per-API coverage.

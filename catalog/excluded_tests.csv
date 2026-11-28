@@ -1,4 +1,0 @@
-candidate_id,primitive_name,test,reason
-510,grid_spiral_coords_i32,test_spiral.c,broken relative include in source package
-516,hilbert2_coords_u32,test_hilbert.c,broken relative include in source package
-519,grid_clamp_coords_i32,test_existing_composition.c,test covers pc_control_output_clamp_i32 and candidate package has no source

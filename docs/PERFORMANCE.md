@@ -1,15 +1,15 @@
-# Gridelis Performance and Memory
+# Performance and memory
 
 ## Current revision
 
-- Per-API cycle counts (minimum/median/maximum): **NOT MEASURED**.
+- Per-API execution cycles: **NOT MEASURED**.
 - Isolated library flash contribution: **NOT MEASURED**.
-- Isolated static RAM contribution: **NOT MEASURED**.
-- Stack consumption: **NOT MEASURED**.
-- Current ESP32-S3 API-level validation: **HW NOT VERIFIED**.
+- Isolated static RAM: **NOT MEASURED**.
+- Stack usage: **NOT MEASURED**.
+- Current ESP32-S3 API validation: **HW NOT VERIFIED**.
 
-## Historical project-level evidence
+## Historical board evidence
 
-A project validation record dated 2026-11-19 reports the marker `GRIDELIS_ALL12_PASS`, a complete test firmware image of 324,784 bytes, and toolchain-reported static RAM of 22,184 bytes for the `WHOLE_SKETCH` scope. These totals include firmware, harness, and runtime; they are not library-only measurements and do not constitute current per-API validation.
+A project-level validation record from 2026-11-19 reports `GRIDELIS_ALL12_PASS`, whole-sketch program storage of 324,784 bytes, and 22,184 bytes of static RAM at the toolchain level. These measurements include the firmware, harness, and runtime; they are not isolated library footprint or per-function performance. The historical marker does not establish that every current public API was exercised.
 
-No per-operation timing or memory guarantee is claimed.
+No cycles, worst-case timing, stack bounds, or footprint guarantees are claimed.
