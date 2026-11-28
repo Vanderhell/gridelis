@@ -19,7 +19,7 @@ Strict warnings were enabled (`-Wall -Wextra -Wpedantic -Werror`; MSVC/ClangCL `
 | MSVC 19.42.34444.0 | Debug / Release | PASS, 34/34 each |
 | GCC 13.3.0 AddressSanitizer, Ubuntu 24.04 / WSL | Debug | PASS, 34/34 |
 | GCC 13.3.0 UndefinedBehaviorSanitizer, Ubuntu 24.04 / WSL | Debug | PASS, 34/34 |
-| Current GitHub Actions | - | NOT RUN for the pending namespace migration commit |
+| GitHub Actions for source commit `ad6971b56b6d6a0ec8b9e5888ef47c5a34df14e3` | - | BLOCKED BEFORE JOB START in [run 46092509121](https://github.com/Vanderhell/gridelis/actions/runs/46092509121); 8 jobs ended before any step ran, so no remote tests executed |
 
 The optional minimal C99 example built with GCC, MSVC, and ClangCL. Installed `find_package(Gridelis CONFIG REQUIRED)` consumption passed with GCC; `add_subdirectory()` and direct strict-C99 source integration also passed with GCC. The consuming CMake target registered no tests by default.
 

@@ -15,4 +15,4 @@ The current product exports **20 public callable functions** through 20 self-con
 
 ## Outstanding evidence
 
-Clang/ClangCL, ASan, UBSan, current remote Actions, and current ESP32-S3 execution remain unverified at this checkpoint. Per-API cycles, isolated flash/static RAM, and stack use are not measured. Randomized/property tests are finite samples and are not proof over every input domain. See [Testing](TESTING.md), [Performance](PERFORMANCE.md), and the per-function [API reference](API_REFERENCE.md).
+Clang, ClangCL, ASan, and UBSan passed locally. The GitHub Actions run for the source commit was blocked before job start (8 jobs, no steps executed). Current ESP32-S3 execution remains unverified. Per-API cycles, isolated flash/static RAM, and stack use are not measured. Randomized/property tests are finite samples and are not proof over every input domain. See [Testing](TESTING.md), [Performance](PERFORMANCE.md), and the per-function [API reference](API_REFERENCE.md).
