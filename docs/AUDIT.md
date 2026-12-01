@@ -2,7 +2,7 @@
 
 ## Verified scope
 
-The current product exports **20 public callable functions** through 20 self-contained C99 headers and 20 explicit implementation files. All public names use the Gridelis namespace. No production algorithm was changed as part of this product API migration; implementation statements were mechanically renamed and headers reorganized by function.
+The product exports **20 public callable functions** through 20 self-contained C99 headers and 20 explicit implementation files. All public names use the Gridelis namespace. No production algorithm defect was confirmed in the audit.
 
 ## Checks completed locally
 
