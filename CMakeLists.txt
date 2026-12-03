@@ -86,6 +86,11 @@ if(GRIDELIS_BUILD_TESTS)
         set_target_properties(${test_target} PROPERTIES
             C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
         gridelis_apply_warnings(${test_target})
+        if(MSVC)
+            target_compile_options(${test_target} PRIVATE /UNDEBUG)
+        else()
+            target_compile_options(${test_target} PRIVATE -UNDEBUG)
+        endif()
         add_test(NAME gridelis.${test_name} COMMAND ${test_target})
     endforeach()
 

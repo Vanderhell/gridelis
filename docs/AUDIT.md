@@ -16,3 +16,7 @@ The product exports **20 public callable functions** through 20 self-contained C
 ## Outstanding evidence
 
 Clang, ClangCL, ASan, and UBSan passed locally. The GitHub Actions run for the source commit was blocked before job start (8 jobs, no steps executed). Current ESP32-S3 execution remains unverified. Per-API cycles, isolated flash/static RAM, and stack use are not measured. Randomized/property tests are finite samples and are not proof over every input domain. See [Testing](TESTING.md), [Performance](PERFORMANCE.md), and the per-function [API reference](API_REFERENCE.md).
+
+## Release-test infrastructure correction (2026-12-03)
+
+A CMake inspection found that the eight behavior tests using `assert()` did not have a target-level guarantee that `NDEBUG` was undefined. Added `/UNDEBUG` for MSVC and `-UNDEBUG` for other compilers to each behavior-test target. Generated GCC Release flags and the MSVC project settings were inspected to confirm assertion checks remain active. Strict GCC 16.1.0 and MSVC 19.42.34444.0 Debug/Release builds and CTest runs passed 34/34 in each configuration. No production algorithm or public API changed. Clang/sanitizers/hardware were not rerun as part of this correction.

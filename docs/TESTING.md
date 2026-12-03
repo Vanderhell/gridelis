@@ -2,7 +2,7 @@
 
 ## Direct API coverage
 
-All **20/20** callable APIs are directly invoked by enabled behavior tests. Thirteen behavior programs are registered: the aggregate API/property suite, plus focused tests for neighbors, octile distance, spiral mapping, wrapping, Hilbert mapping, tree paths, snapping, and 3D voxel neighbors. The deterministic suite includes 100,000 seeded cases for applicable distance, coordinate round-trip, curve, and layout properties. The eight assertion-based tests undefine `NDEBUG` before including `<assert.h>`, so Release builds execute their checks.
+All **20/20** callable APIs are directly invoked by enabled behavior tests. Thirteen behavior programs are registered: the aggregate API/property suite, plus focused tests for neighbors, octile distance, spiral mapping, wrapping, Hilbert mapping, tree paths, snapping, and 3D voxel neighbors. The deterministic suite includes 100,000 seeded cases for applicable distance, coordinate round-trip, curve, and layout properties. CMake explicitly undefines `NDEBUG` for behavior-test targets (`/UNDEBUG` on MSVC, `-UNDEBUG` on other compilers), so the assertion-based checks remain active in Release.
 
 CTest also compiles each public header independently as strict C99 and includes all headers in a C++ translation unit that links the C library. Total enabled CTest count: **34**.
 
@@ -34,3 +34,9 @@ ctest --test-dir build --output-on-failure
 ## Embedded validation
 
 Current revision: **HW NOT VERIFIED**. Historical ESP32-S3 suite evidence is distinguished in [Performance](PERFORMANCE.md); it does not establish current revision or per-API coverage.
+
+## Release assertion regression fix (2026-12-03)
+
+The behavior-test targets now explicitly undefine `NDEBUG` in all configurations. The generated GCC Release commands contain `-DNDEBUG ... -UNDEBUG`; the generated MSVC test project lists `NDEBUG` under `UndefinePreprocessorDefinitions`. This closes the previous gap where the CMake test target relied on test source headers to keep checks enabled.
+
+After the CMake change, strict GCC 16.1.0 and MSVC 19.42.34444.0 builds each passed 34/34 CTest tests in Debug and Release. The 34 entries are 13 behavior tests, 20 isolated C header builds, and one C++ header/link smoke test. Clang was not rerun for this change.
