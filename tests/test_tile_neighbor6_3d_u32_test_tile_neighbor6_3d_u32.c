@@ -1,11 +1,11 @@
-#ifdef NDEBUG
-#undef NDEBUG
-#endif
 #include <gridelis/grid/tile_neighbor6_3d_u32.h>
 
-#include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define CHECK(x) do { if (!(x)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #x); exit(EXIT_FAILURE); } } while (0)
 
 static uint32_t next_random(uint32_t *state)
 {
@@ -27,12 +27,12 @@ static void check(uint32_t w, uint32_t h, uint32_t d,
         z + 1u < d ? (uint32_t)(base + (uint64_t)w * h) : UINT32_MAX
     };
     uint8_t mask = 0u;
-    assert(gridelis_tile_neighbor6_3d_u32(w,h,d,x,y,z,&n));
+    CHECK(gridelis_tile_neighbor6_3d_u32(w,h,d,x,y,z,&n));
     for (unsigned int i=0; i<6; ++i) {
-        assert(n.index[i] == exp[i]);
+        CHECK(n.index[i] == exp[i]);
         if (exp[i] != UINT32_MAX) mask = (uint8_t)(mask | (uint8_t)(1u << i));
     }
-    assert(n.valid_mask == mask);
+    CHECK(n.valid_mask == mask);
 }
 
 int main(void)
@@ -53,14 +53,14 @@ int main(void)
         if ((uint64_t)w*h*d > (uint64_t)UINT32_MAX+1u) d=1u;
         check(w,h,d,next_random(&seed)%w,next_random(&seed)%h,next_random(&seed)%d);
     }
-    assert(gridelis_tile_neighbor6_3d_u32(1,1,1,0,0,0,&n) && n.valid_mask==0u);
-    assert(gridelis_tile_neighbor6_3d_u32(65536u,65536u,1u,65535u,65535u,0u,&n));
-    assert(n.index[0]==UINT32_MAX-1u && n.index[2]==UINT32_MAX-65536u);
+    CHECK(gridelis_tile_neighbor6_3d_u32(1,1,1,0,0,0,&n) && n.valid_mask==0u);
+    CHECK(gridelis_tile_neighbor6_3d_u32(65536u,65536u,1u,65535u,65535u,0u,&n));
+    CHECK(n.index[0]==UINT32_MAX-1u && n.index[2]==UINT32_MAX-65536u);
     n=before;
-    assert(!gridelis_tile_neighbor6_3d_u32(0,1,1,0,0,0,&n));
-    assert(n.valid_mask==before.valid_mask && n.index[5]==before.index[5]);
-    assert(!gridelis_tile_neighbor6_3d_u32(65537u,65536u,1u,0,0,0,&n));
-    assert(!gridelis_tile_neighbor6_3d_u32(1,1,1,1,0,0,&n));
-    assert(!gridelis_tile_neighbor6_3d_u32(1,1,1,0,0,0,NULL));
+    CHECK(!gridelis_tile_neighbor6_3d_u32(0,1,1,0,0,0,&n));
+    CHECK(n.valid_mask==before.valid_mask && n.index[5]==before.index[5]);
+    CHECK(!gridelis_tile_neighbor6_3d_u32(65537u,65536u,1u,0,0,0,&n));
+    CHECK(!gridelis_tile_neighbor6_3d_u32(1,1,1,1,0,0,&n));
+    CHECK(!gridelis_tile_neighbor6_3d_u32(1,1,1,0,0,0,NULL));
     return 0;
 }

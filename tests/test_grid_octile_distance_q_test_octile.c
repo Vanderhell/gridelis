@@ -1,10 +1,10 @@
-#ifdef NDEBUG
-#undef NDEBUG
-#endif
 #include <gridelis/grid/octile_distance_q.h>
 
-#include <assert.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define CHECK(x) do { if (!(x)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #x); exit(EXIT_FAILURE); } } while (0)
 
 static uint32_t next_random(uint32_t *state)
 {
@@ -26,16 +26,16 @@ int main(void)
 {
     uint32_t seed=UINT32_C(507);
     unsigned int i;
-    assert(gridelis_grid_octile_distance_q(0u,0u,0u,0u)==0u);
-    assert(gridelis_grid_octile_distance_q(0u,0u,3u,0u)==UINT64_C(196608));
-    assert(gridelis_grid_octile_distance_q(0u,0u,1u,1u)==UINT64_C(92682));
-    assert(gridelis_grid_octile_distance_q(0u,0u,UINT32_MAX,UINT32_MAX)<UINT64_MAX);
+    CHECK(gridelis_grid_octile_distance_q(0u,0u,0u,0u)==0u);
+    CHECK(gridelis_grid_octile_distance_q(0u,0u,3u,0u)==UINT64_C(196608));
+    CHECK(gridelis_grid_octile_distance_q(0u,0u,1u,1u)==UINT64_C(92682));
+    CHECK(gridelis_grid_octile_distance_q(0u,0u,UINT32_MAX,UINT32_MAX)<UINT64_MAX);
     for(i=0u;i<100000u;++i){
         uint32_t ax=next_random(&seed),ay=next_random(&seed);
         uint32_t bx=next_random(&seed),by=next_random(&seed);
         uint64_t d=gridelis_grid_octile_distance_q(ax,ay,bx,by);
-        assert(d==reference(ax,ay,bx,by));
-        assert(d==gridelis_grid_octile_distance_q(bx,by,ax,ay));
+        CHECK(d==reference(ax,ay,bx,by));
+        CHECK(d==gridelis_grid_octile_distance_q(bx,by,ax,ay));
     }
     return 0;
 }
