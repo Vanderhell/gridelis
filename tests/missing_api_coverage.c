@@ -4,6 +4,8 @@
 #include <gridelis/grid/coords_2d_u32.h>
 #include <gridelis/grid/index_2d_u32.h>
 #include <gridelis/grid/manhattan_distance_u32.h>
+#include <gridelis/grid/neighbor4_u32.h>
+#include <gridelis/grid/neighbor8_u32.h>
 #include <gridelis/curves/spiral_coords_i32.h>
 #include <gridelis/curves/spiral_index_u32.h>
 #include <gridelis/curves/hilbert2_coords_u32.h>
@@ -71,6 +73,69 @@ int main(void)
         CHECK(out == UINT32_C(0xdeadbeef));
         CHECK(!gridelis_grid_index_2d_u32(3u, 4u, 3u, 0u, &out));
         CHECK(out == UINT32_C(0xdeadbeef));
+    }
+
+    /* Compare neighbor masks and indices with independent coordinate rules. */
+    for (i = 0u; i < 100000u; ++i) {
+        const uint32_t w = next_u32(&seed) % 65536u + 1u;
+        const uint32_t h = next_u32(&seed) % 65536u + 1u;
+        const uint32_t x = next_u32(&seed) % w;
+        const uint32_t y = next_u32(&seed) % h;
+        const uint64_t base = (uint64_t)y * w + x;
+        gridelis_grid_neighbors4_u32 actual4;
+        gridelis_grid_neighbors8_u32 actual8;
+        uint32_t expected4[4] = {UINT32_MAX, UINT32_MAX, UINT32_MAX, UINT32_MAX};
+        uint32_t expected8[8] = {UINT32_MAX, UINT32_MAX, UINT32_MAX, UINT32_MAX,
+                                 UINT32_MAX, UINT32_MAX, UINT32_MAX, UINT32_MAX};
+        uint8_t mask4 = 0u, mask8 = 0u;
+
+        if (y != 0u) {
+            expected4[0] = (uint32_t)(base - w);
+            mask4 = (uint8_t)(mask4 | GRIDELIS_GRID_NEIGHBOR_NORTH);
+            expected8[0] = (uint32_t)(base - w);
+            mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_NORTH);
+            if (x + 1u < w) {
+                expected8[1] = (uint32_t)(base - w + 1u);
+                mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_NORTH_EAST);
+            }
+            if (x != 0u) {
+                expected8[7] = (uint32_t)(base - w - 1u);
+                mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_NORTH_WEST);
+            }
+        }
+        if (x + 1u < w) {
+            expected4[1] = (uint32_t)(base + 1u);
+            mask4 = (uint8_t)(mask4 | GRIDELIS_GRID_NEIGHBOR_EAST);
+            expected8[2] = (uint32_t)(base + 1u);
+            mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_EAST);
+            if (y + 1u < h) {
+                expected8[3] = (uint32_t)(base + w + 1u);
+                mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_SOUTH_EAST);
+            }
+        }
+        if (y + 1u < h) {
+            expected4[2] = (uint32_t)(base + w);
+            mask4 = (uint8_t)(mask4 | GRIDELIS_GRID_NEIGHBOR_SOUTH);
+            expected8[4] = (uint32_t)(base + w);
+            mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_SOUTH);
+            if (x != 0u) {
+                expected8[5] = (uint32_t)(base + w - 1u);
+                mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_SOUTH_WEST);
+            }
+        }
+        if (x != 0u) {
+            expected4[3] = (uint32_t)(base - 1u);
+            mask4 = (uint8_t)(mask4 | GRIDELIS_GRID_NEIGHBOR_WEST);
+            expected8[6] = (uint32_t)(base - 1u);
+            mask8 = (uint8_t)(mask8 | GRIDELIS_GRID_NEIGHBOR8_WEST);
+        }
+
+        CHECK(gridelis_grid_neighbor4_u32(w, h, x, y, &actual4));
+        CHECK(actual4.valid_mask == mask4);
+        for (size_t j = 0u; j < 4u; ++j) CHECK(actual4.index[j] == expected4[j]);
+        CHECK(gridelis_grid_neighbor8_u32(w, h, x, y, &actual8));
+        CHECK(actual8.valid_mask == mask8);
+        for (size_t j = 0u; j < 8u; ++j) CHECK(actual8.index[j] == expected8[j]);
     }
 
     for (i = 0u; i < 100000u; ++i) {

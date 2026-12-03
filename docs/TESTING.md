@@ -2,7 +2,7 @@
 
 ## Direct API coverage
 
-All **20/20** callable APIs are directly invoked by enabled behavior tests. Thirteen behavior programs are registered: the aggregate API/property suite, plus focused tests for neighbors, octile distance, spiral mapping, wrapping, Hilbert mapping, tree paths, snapping, and 3D voxel neighbors. The deterministic suite includes 100,000 seeded cases for applicable distance, coordinate round-trip, curve, and layout properties. CMake explicitly undefines `NDEBUG` for behavior-test targets (`/UNDEBUG` on MSVC, `-UNDEBUG` on other compilers), so the assertion-based checks remain active in Release.
+All **20/20** callable APIs are directly invoked by enabled behavior tests. Thirteen behavior programs are registered: the aggregate API/property suite, plus focused tests for neighbors, octile distance, spiral mapping, wrapping, Hilbert mapping, tree paths, snapping, and 3D voxel neighbors. The deterministic suite includes 100,000 seeded cases for applicable distance, coordinate round-trip, curve, and layout properties. Grid neighbor4 and neighbor8 each receive 100,000 seeded checks against independently derived coordinate masks and indices. CMake explicitly undefines `NDEBUG` for behavior-test targets (`/UNDEBUG` on MSVC, `-UNDEBUG` on other compilers), so the assertion-based checks remain active in Release.
 
 CTest also compiles each public header independently as strict C99 and includes all headers in a C++ translation unit that links the C library. Total enabled CTest count: **34**.
 

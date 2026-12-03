@@ -104,7 +104,7 @@ bool gridelis_grid_neighbor4_u32(uint32_t width, uint32_t height,
 
 **Aliasing and output state:** Output is written only after validation.
 
-**Direct test:** tests/test_grid_neighbor4_u32_test.c
+**Direct test:** tests/test_grid_neighbor4_u32_test.c (corner and invalid cases); tests/missing_api_coverage.c (100,000 seeded mask/index comparisons against coordinate-derived expectations)
 
 **Implementation unit:** `src/gridelis_grid_neighbor4_u32.c`
 
@@ -124,7 +124,7 @@ bool gridelis_grid_neighbor8_u32(uint32_t width,uint32_t height,uint32_t x,uint3
 
 **Aliasing and output state:** Output is written only after validation.
 
-**Direct test:** tests/test_grid_neighbor8_u32_test.c
+**Direct test:** tests/test_grid_neighbor8_u32_test.c (center, singleton, and invalid cases); tests/missing_api_coverage.c (100,000 seeded mask/index comparisons against coordinate-derived expectations)
 
 **Implementation unit:** `src/gridelis_grid_neighbor8_u32.c`
 
