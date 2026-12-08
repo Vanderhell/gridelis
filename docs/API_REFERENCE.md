@@ -19,7 +19,6 @@ uint32_t gridelis_grid_chebyshev_distance_u32(uint32_t ax, uint32_t ay,
 
 **Aliasing and output state:** Cannot fail; there are no pointer outputs.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_chebyshev_distance_u32.c`
 
@@ -40,7 +39,6 @@ bool gridelis_grid_coords_2d_u32(uint32_t width, uint32_t height, uint32_t index
 
 **Aliasing and output state:** Output aliasing is rejected; failure preserves both output values.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_coords_2d_u32.c`
 
@@ -61,7 +59,6 @@ bool gridelis_grid_index_2d_u32(uint32_t width, uint32_t height,
 
 **Aliasing and output state:** Single output pointer; no output value is written before validation.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_index_2d_u32.c`
 
@@ -82,7 +79,6 @@ uint64_t gridelis_grid_manhattan_distance_u32(uint32_t ax, uint32_t ay,
 
 **Aliasing and output state:** Cannot fail; there are no pointer outputs.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_manhattan_distance_u32.c`
 
@@ -104,7 +100,6 @@ bool gridelis_grid_neighbor4_u32(uint32_t width, uint32_t height,
 
 **Aliasing and output state:** Output is written only after validation.
 
-**Direct test:** tests/test_grid_neighbor4_u32_test.c (corner and invalid cases); tests/missing_api_coverage.c (100,000 seeded mask/index comparisons against coordinate-derived expectations)
 
 **Implementation unit:** `src/gridelis_grid_neighbor4_u32.c`
 
@@ -124,7 +119,6 @@ bool gridelis_grid_neighbor8_u32(uint32_t width,uint32_t height,uint32_t x,uint3
 
 **Aliasing and output state:** Output is written only after validation.
 
-**Direct test:** tests/test_grid_neighbor8_u32_test.c (center, singleton, and invalid cases); tests/missing_api_coverage.c (100,000 seeded mask/index comparisons against coordinate-derived expectations)
 
 **Implementation unit:** `src/gridelis_grid_neighbor8_u32.c`
 
@@ -145,7 +139,6 @@ uint64_t gridelis_grid_octile_distance_q(uint32_t ax, uint32_t ay,
 
 **Aliasing and output state:** Cannot fail; there are no pointer outputs.
 
-**Direct test:** tests/test_grid_octile_distance_q_test_octile.c
 
 **Implementation unit:** `src/gridelis_grid_octile_distance_q.c`
 
@@ -165,7 +158,6 @@ bool gridelis_grid_spiral_coords_i32(uint32_t index, int32_t *x, int32_t *y);
 
 **Aliasing and output state:** Aliasing is rejected; failure preserves both outputs.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_spiral_coords_i32.c`
 
@@ -185,7 +177,6 @@ bool gridelis_grid_spiral_index_u32(int32_t x, int32_t y, uint32_t *index);
 
 **Aliasing and output state:** Failure preserves index.
 
-**Direct test:** tests/test_grid_spiral_index_u32_test_spiral.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_grid_spiral_index_u32.c`
 
@@ -207,7 +198,6 @@ bool gridelis_grid_wrap_coords_i32(int32_t x, int32_t y,
 
 **Aliasing and output state:** Failure preserves both outputs.
 
-**Direct test:** tests/test_grid_wrap_coords_i32_test_wrap.c
 
 **Implementation unit:** `src/gridelis_grid_wrap_coords_i32.c`
 
@@ -227,7 +217,6 @@ bool gridelis_hilbert2_coords_u32(uint32_t index, uint32_t *x, uint32_t *y);
 
 **Aliasing and output state:** Failure preserves both outputs.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_hilbert2_coords_u32.c`
 
@@ -247,7 +236,6 @@ bool gridelis_hilbert2_index_u32(uint32_t x, uint32_t y, uint32_t *index);
 
 **Aliasing and output state:** Failure preserves index.
 
-**Direct test:** tests/test_hilbert2_index_u32_test_hilbert.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_hilbert2_index_u32.c`
 
@@ -271,7 +259,6 @@ bool gridelis_layout_grid_cell_i32(int32_t origin_x,int32_t origin_y,
 
 **Aliasing and output state:** Builds a local result and writes the structure only on success.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_layout_grid_cell_i32.c`
 
@@ -292,7 +279,6 @@ bool gridelis_layout_grid_span_i32(int32_t total, int32_t count, int32_t index,
 
 **Aliasing and output state:** Failure preserves both outputs.
 
-**Direct test:** tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_layout_grid_span_i32.c`
 
@@ -313,7 +299,6 @@ bool gridelis_octree_path_decode_u32(uint32_t path, uint32_t depth,
 
 **Aliasing and output state:** Failure preserves all three outputs.
 
-**Direct test:** tests/test_octree_path_decode_u32_test_octree_path_decode.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_octree_path_decode_u32.c`
 
@@ -334,7 +319,6 @@ bool gridelis_octree_path_encode_u32(uint32_t x, uint32_t y, uint32_t z,
 
 **Aliasing and output state:** Failure preserves path.
 
-**Direct test:** tests/test_octree_path_encode_u32_test_octree_path_encode.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_octree_path_encode_u32.c`
 
@@ -355,7 +339,6 @@ bool gridelis_quadtree_path_decode_u32(uint32_t path, uint32_t depth,
 
 **Aliasing and output state:** Failure preserves both outputs.
 
-**Direct test:** tests/test_quadtree_path_decode_u32_test_quadtree_path_decode.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_quadtree_path_decode_u32.c`
 
@@ -376,7 +359,6 @@ bool gridelis_quadtree_path_encode_u32(uint32_t x, uint32_t y, uint32_t depth,
 
 **Aliasing and output state:** Failure preserves path.
 
-**Direct test:** tests/test_quadtree_path_encode_u32_test_quadtree_path_encode.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_quadtree_path_encode_u32.c`
 
@@ -397,7 +379,6 @@ bool gridelis_snap_to_grid_i32(int32_t value, int32_t origin, int32_t step,
 
 **Aliasing and output state:** Failure preserves snapped.
 
-**Direct test:** tests/test_snap_to_grid_i32_test_basic.c; tests/missing_api_coverage.c
 
 **Implementation unit:** `src/gridelis_snap_to_grid_i32.c`
 
@@ -419,6 +400,5 @@ bool gridelis_tile_neighbor6_3d_u32(uint32_t width, uint32_t height, uint32_t de
 
 **Aliasing and output state:** Failure preserves the neighbor structure.
 
-**Direct test:** tests/test_tile_neighbor6_3d_u32_test_tile_neighbor6_3d_u32.c
 
 **Implementation unit:** `src/gridelis_tile_neighbor6_3d_u32.c`

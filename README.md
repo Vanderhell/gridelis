@@ -1,4 +1,4 @@
-﻿<p align="center"><img src="assets/banner.svg" alt="Gridelis — bounded grid and spatial indexing primitives"></p>
+<p align="center"><img src="assets/banner.svg" alt="Gridelis — bounded grid and spatial indexing primitives"></p>
 
 # Gridelis
 
@@ -73,16 +73,7 @@ Each implementation includes its own public header. See [Architecture](docs/ARCH
 
 ## Validation
 
-The current local matrix covers all 20 callable APIs, Debug/Release GCC and MSVC builds, isolated public-header compilation, and an aggregate C++ inclusion/link check. Current Clang, sanitizer, remote CI, and ESP32-S3 results are listed accurately in [Testing](docs/TESTING.md). Current board status: **HW NOT VERIFIED**. Per-API timing and isolated memory measurements have not been made; see [Performance](docs/PERFORMANCE.md).
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture and integration](docs/ARCHITECTURE.md)
-- [Testing and validation](docs/TESTING.md)
-- [Performance and memory](docs/PERFORMANCE.md)
-- [Audit status](docs/AUDIT.md)
 
 ## License
 
