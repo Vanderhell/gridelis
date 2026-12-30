@@ -1,3 +1,4 @@
 
 /build*/
 tests/hardware_esp32s3/sdkconfig
+/b-cd/
