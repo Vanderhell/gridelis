@@ -131,6 +131,7 @@ install(TARGETS gridelis EXPORT GridelisTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES LICENSE NOTICE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME})
 install(EXPORT GridelisTargets FILE GridelisTargets.cmake NAMESPACE Gridelis::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Gridelis)
 configure_package_config_file(cmake/GridelisConfig.cmake.in
